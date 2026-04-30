@@ -5,6 +5,7 @@ go 1.23.0
 toolchain go1.24.5
 
 require (
+	github.com/cloudflare/tableflip v1.2.3
 	github.com/elastic/go-elasticsearch/v8 v8.18.0
 	github.com/fsnotify/fsnotify v1.8.0
 	github.com/gin-contrib/timeout v1.1.0

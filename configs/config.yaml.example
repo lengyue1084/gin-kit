@@ -2,6 +2,9 @@ server:
   name: "ginapi-scaffold"
   dev: true
   timeout: "10s"
+  graceful_restart:
+    enabled: true
+    pid_file: ""
   http:
     version: "v1.0.0"
     addr: "0.0.0.0"
