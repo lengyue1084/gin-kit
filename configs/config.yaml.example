@@ -1,0 +1,65 @@
+server:
+  name: "ginapi-scaffold"
+  dev: true
+  timeout: "10s"
+  http:
+    version: "v1.0.0"
+    addr: "0.0.0.0"
+    port: "9002"
+    timeout: "15s"
+    trusted_proxies:
+      - "127.0.0.1"
+      - "::1"
+  pprof:
+    enabled: true
+    port: "6060"
+
+data:
+  database:
+    log_sql: true
+    auto_migrate: true
+    driver: "mysql"
+    source: "root:password@tcp(127.0.0.1:3306)/ginapi?charset=utf8mb4&parseTime=True&loc=Local"
+    max_idle_conn: 10
+    max_open_conn: 100
+    conn_max_lifetime: "1h"
+    conn_max_idle_time: "30m"
+    pg_source: "host=127.0.0.1 user=postgres password=postgres dbname=ginapi port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+    pg_max_idle_conn: 10
+    pg_max_open_conn: 100
+    pg_conn_max_lifetime: "1h"
+    pg_conn_max_idle_time: "30m"
+  elasticsearch:
+    addresses:
+      - "http://127.0.0.1:9200"
+    usage_index: "app_logs"
+    username: ""
+    password: ""
+    api_key: ""
+    ca_fingerprint: ""
+    skip_tls_verify: false
+    dial_timeout: "5s"
+    response_header_timeout: "10s"
+    max_idle_conns_per_host: 10
+  redis:
+    addr: "127.0.0.1"
+    port: "6379"
+    default_db: 0
+    username: ""
+    password: ""
+    dial_timeout: "5s"
+    read_timeout: "5s"
+    write_timeout: "5s"
+    pool_size: 20
+    min_idle_conns: 5
+    max_retries: 3
+
+log:
+  path: "./logs/app.log"
+  max_size: 10
+  max_backups: 30
+  max_age: 30
+  level: "info"
+  compress: false
+  format: "json"
+  localtime: true

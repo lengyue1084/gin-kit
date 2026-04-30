@@ -1,0 +1,30 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Build output
+dist/
+build/
+coverage.out
+.gocache/
+.gomodcache/
+.gotmp/
+
+# Logs
+logs/
+*.log
+
+# Local config
+configs/config.yaml
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
