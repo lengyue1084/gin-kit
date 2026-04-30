@@ -81,7 +81,7 @@ make kill-port PORT=8080
 构建 Windows 二进制：
 
 ```bash
-GOOS=windows GOARCH=amd64 go build -o ./bin/ginapi.exe ./cmd
+GOOS=windows GOARCH=amd64 go build -o ./bin/gin-kit.exe ./cmd
 ```
 
 ### `make build-linux`
@@ -89,7 +89,7 @@ GOOS=windows GOARCH=amd64 go build -o ./bin/ginapi.exe ./cmd
 构建 Linux 二进制：
 
 ```bash
-GOOS=linux GOARCH=amd64 go build -o ./bin/ginapi ./cmd
+GOOS=linux GOARCH=amd64 go build -o ./bin/gin-kit ./cmd
 ```
 
 ## Docker 目标
@@ -97,7 +97,7 @@ GOOS=linux GOARCH=amd64 go build -o ./bin/ginapi ./cmd
 ### 变量
 
 - `DOCKER_IMAGE`
-  默认值：`ginapi`
+  默认值：`gin-kit`
 - `DOCKER_TAG`
   默认值：当前 git 短 SHA
 - `DOCKER_REGISTRY`
@@ -205,7 +205,7 @@ make docker-release DOCKER_REGISTRY=registry.example.com DOCKER_NAMESPACE=team D
 
 这份 `Makefile` 已经按当前仓库状态做过调整：
 
-- 二进制名从旧业务名改成了 `ginapi`
+- 二进制名从旧业务名改成了 `gin-kit`
 - 启动命令改为 `go run ./cmd`
 - `wire` 生成方式改为 `go generate ./cmd`
 - 保留了跨平台 `init-config` 和 `kill-port`

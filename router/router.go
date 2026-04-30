@@ -3,8 +3,8 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/wire"
-	"github.com/lengyue1084/ginapi/api"
-	"github.com/lengyue1084/ginapi/internal/service"
+	"github.com/lengyue1084/gin-kit/api"
+	"github.com/lengyue1084/gin-kit/internal/service"
 )
 
 var ProviderSet = wire.NewSet(NewApp, NewRouter)
@@ -13,7 +13,7 @@ func NewRouter(app *App, exampleService *service.ExampleService) *gin.Engine {
 	app.app.GET("/health", func(c *gin.Context) {
 		c.JSON(200, &api.HealthResponse{
 			Status:  "ok",
-			Service: "ginapi-scaffold",
+			Service: "gin-kit",
 		})
 	})
 

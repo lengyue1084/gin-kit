@@ -3,8 +3,8 @@ package database
 import (
 	"context"
 
-	"github.com/lengyue1084/ginapi/internal/biz"
-	_const "github.com/lengyue1084/ginapi/pkg/const"
+	"github.com/lengyue1084/gin-kit/internal/biz"
+	_const "github.com/lengyue1084/gin-kit/pkg/const"
 	"gorm.io/gorm"
 )
 

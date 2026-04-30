@@ -4,9 +4,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/lengyue1084/ginapi/internal/conf"
-	"github.com/lengyue1084/ginapi/internal/pkg/startup"
-	"github.com/lengyue1084/ginapi/middleware"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	"github.com/lengyue1084/gin-kit/internal/pkg/startup"
+	"github.com/lengyue1084/gin-kit/middleware"
 )
 
 type App struct {

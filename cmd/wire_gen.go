@@ -8,15 +8,15 @@ package main
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/lengyue1084/ginapi/internal/biz"
-	"github.com/lengyue1084/ginapi/internal/conf"
-	"github.com/lengyue1084/ginapi/internal/data"
-	"github.com/lengyue1084/ginapi/internal/data/database"
-	"github.com/lengyue1084/ginapi/internal/pkg/startup"
-	"github.com/lengyue1084/ginapi/internal/service"
-	"github.com/lengyue1084/ginapi/middleware"
-	"github.com/lengyue1084/ginapi/pkg/logger"
-	"github.com/lengyue1084/ginapi/router"
+	"github.com/lengyue1084/gin-kit/internal/biz"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	"github.com/lengyue1084/gin-kit/internal/data"
+	"github.com/lengyue1084/gin-kit/internal/data/database"
+	"github.com/lengyue1084/gin-kit/internal/pkg/startup"
+	"github.com/lengyue1084/gin-kit/internal/service"
+	"github.com/lengyue1084/gin-kit/middleware"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
+	"github.com/lengyue1084/gin-kit/router"
 )
 
 import (

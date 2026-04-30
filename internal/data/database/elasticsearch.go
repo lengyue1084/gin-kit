@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/elastic/go-elasticsearch/v8"
-	"github.com/lengyue1084/ginapi/internal/conf"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 type compatTransport struct {

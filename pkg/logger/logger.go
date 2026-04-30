@@ -12,9 +12,9 @@ import (
 	"gopkg.in/natefinch/lumberjack.v2"
 	logger2 "gorm.io/gorm/logger"
 
-	"github.com/lengyue1084/ginapi/internal/conf"
-	_const "github.com/lengyue1084/ginapi/pkg/const"
-	"github.com/lengyue1084/ginapi/pkg/tool"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	_const "github.com/lengyue1084/gin-kit/pkg/const"
+	"github.com/lengyue1084/gin-kit/pkg/tool"
 )
 
 var ProviderSet = wire.NewSet(NewLogger, NewGormLogger)

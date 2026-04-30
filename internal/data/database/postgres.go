@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/lengyue1084/ginapi/internal/conf"
-	"github.com/lengyue1084/ginapi/internal/data/model"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	"github.com/lengyue1084/gin-kit/internal/data/model"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )

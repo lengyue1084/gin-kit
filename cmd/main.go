@@ -15,7 +15,7 @@ import (
 	"time"
 
 	"github.com/cloudflare/tableflip"
-	"github.com/lengyue1084/ginapi/internal/conf"
+	"github.com/lengyue1084/gin-kit/internal/conf"
 )
 
 var (

@@ -6,9 +6,9 @@ import (
 
 	"github.com/elastic/go-elasticsearch/v8"
 	"github.com/go-redis/redis/v8"
-	"github.com/lengyue1084/ginapi/internal/conf"
-	_const "github.com/lengyue1084/ginapi/pkg/const"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	_const "github.com/lengyue1084/gin-kit/pkg/const"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 	"gorm.io/gorm"
 )
 

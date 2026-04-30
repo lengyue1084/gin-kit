@@ -4,8 +4,8 @@ import (
 	"sync"
 
 	"github.com/google/wire"
-	"github.com/lengyue1084/ginapi/internal/conf"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/internal/conf"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 var ProviderSet = wire.NewSet(NewInitializer, NewTicker)

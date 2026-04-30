@@ -1,6 +1,6 @@
 .PHONY: init-config init tidy wire test run kill-port build build-linux docker-build docker-tag docker-push docker-release docker-login
 
-APP_NAME := ginapi
+APP_NAME := gin-kit
 BIN_DIR := ./bin
 MAIN_PKG := ./cmd
 PORT ?= 9002

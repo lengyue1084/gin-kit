@@ -4,10 +4,10 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/lengyue1084/ginapi/api"
-	"github.com/lengyue1084/ginapi/internal/biz"
-	"github.com/lengyue1084/ginapi/internal/pkg/response"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/api"
+	"github.com/lengyue1084/gin-kit/internal/biz"
+	"github.com/lengyue1084/gin-kit/internal/pkg/response"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 type ExampleService struct {

@@ -7,7 +7,7 @@ import (
 	"github.com/fsnotify/fsnotify"
 	"github.com/spf13/viper"
 
-	"github.com/lengyue1084/ginapi/pkg/tool"
+	"github.com/lengyue1084/gin-kit/pkg/tool"
 )
 
 type Conf struct {

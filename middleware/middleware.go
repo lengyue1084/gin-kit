@@ -14,8 +14,8 @@ import (
 	"github.com/google/wire"
 	"go.uber.org/zap"
 
-	_const "github.com/lengyue1084/ginapi/pkg/const"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	_const "github.com/lengyue1084/gin-kit/pkg/const"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 var ProviderSet = wire.NewSet(NewMiddleware)

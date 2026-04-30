@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 type StartupTaskRunner struct {

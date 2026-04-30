@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/lengyue1084/ginapi/internal/biz"
-	_const "github.com/lengyue1084/ginapi/pkg/const"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/internal/biz"
+	_const "github.com/lengyue1084/gin-kit/pkg/const"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 type Ticker struct {

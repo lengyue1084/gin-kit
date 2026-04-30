@@ -3,8 +3,8 @@ package biz
 import (
 	"context"
 
-	"github.com/lengyue1084/ginapi/internal/data/model"
-	"github.com/lengyue1084/ginapi/pkg/logger"
+	"github.com/lengyue1084/gin-kit/internal/data/model"
+	"github.com/lengyue1084/gin-kit/pkg/logger"
 )
 
 type ExampleRepo interface {

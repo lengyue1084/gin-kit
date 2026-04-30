@@ -1,7 +1,7 @@
 package model
 
 import (
-	"github.com/lengyue1084/ginapi/internal/pkg/gormtype"
+	"github.com/lengyue1084/gin-kit/internal/pkg/gormtype"
 	"gorm.io/gorm"
 )
 

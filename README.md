@@ -1,8 +1,8 @@
-# ginapi
+# gin-kit
 
 ## 中文
 
-`ginapi` 是一个基于 `Gin` 的 Go 后端基础项目脚手架，面向“新项目开箱即用”的场景设计。它保留了常见服务端项目最容易重复搭建的基础能力，让新业务可以直接在稳定骨架上继续开发。
+`gin-kit` 是一个基于 `Gin` 的 Go 后端基础项目脚手架，面向“新项目开箱即用”的场景设计。它保留了常见服务端项目最容易重复搭建的基础能力，让新业务可以直接在稳定骨架上继续开发。
 
 ### 内置能力
 
@@ -69,7 +69,7 @@ go run ./cmd
 ### 项目目录
 
 ```text
-ginapi/
+gin-kit/
 ├── api/
 │   ├── example.go
 │   └── health.go
@@ -200,7 +200,7 @@ ginapi/
 
 ## English
 
-`ginapi` is a Go backend project scaffold built on top of `Gin`. It is designed as a reusable starting point for new services, with the common infrastructure already wired in.
+`gin-kit` is a Go backend project scaffold built on top of `Gin`. It is designed as a reusable starting point for new services, with the common infrastructure already wired in.
 
 ### Built-in capabilities
 

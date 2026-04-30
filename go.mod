@@ -1,4 +1,4 @@
-module github.com/lengyue1084/ginapi
+module github.com/lengyue1084/gin-kit
 
 go 1.23.0
 
