@@ -1,0 +1,182 @@
+name: gin-kit-local
+
+services:
+  mysql:
+    image: mysql:8.4.5
+    container_name: gin-kit-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gin_kit
+      MYSQL_USER: gin_kit
+      MYSQL_PASSWORD: gin_kit123
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gin-kit-network
+
+  redis:
+    image: redis:7.0-alpine
+    container_name: gin-kit-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    networks:
+      - gin-kit-network
+
+  elasticsearch:
+    image: bitnamilegacy/elasticsearch:8.18.0
+    container_name: gin-kit-elasticsearch
+    restart: always
+    environment:
+      - TEST=1
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - network.host=0.0.0.0
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - ./data/elasticsearch:/bitnami/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9200 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gin-kit-network
+
+  minio:
+    image: minio/minio:RELEASE.2025-01-20T14-49-07Z
+    container_name: gin-kit-minio
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - ./data/minio:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gin-kit-network
+
+  etcd:
+    image: bitnamilegacy/etcd:3.5
+    container_name: gin-kit-etcd
+    restart: always
+    environment:
+      - ALLOW_NONE_AUTHENTICATION=yes
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+    ports:
+      - "2379:2379"
+    volumes:
+      - ./data/etcd:/bitnami/etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gin-kit-network
+
+  milvus:
+    image: milvusdb/milvus:v2.5.10
+    container_name: gin-kit-milvus
+    restart: always
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+      MINIO_BUCKET_NAME: milvus
+      MINIO_ACCESS_KEY_ID: minioadmin
+      MINIO_SECRET_ACCESS_KEY: minioadmin123
+      MINIO_USE_SSL: false
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    volumes:
+      - ./data/milvus:/var/lib/milvus
+    depends_on:
+      etcd:
+        condition: service_started
+      minio:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - gin-kit-network
+
+  nsqlookupd:
+    image: nsqio/nsq:v1.2.1
+    container_name: gin-kit-nsqlookupd
+    command: /nsqlookupd
+    restart: always
+    ports:
+      - "4160:4160"
+      - "4161:4161"
+    healthcheck:
+      test: ["CMD-SHELL", "nsqlookupd --version"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - gin-kit-network
+
+  nsqd:
+    image: nsqio/nsq:v1.2.1
+    container_name: gin-kit-nsqd
+    command: /nsqd --lookupd-tcp-address=nsqlookupd:4160 --broadcast-address=nsqd
+    restart: always
+    ports:
+      - "4150:4150"
+      - "4151:4151"
+    depends_on:
+      nsqlookupd:
+        condition: service_started
+    networks:
+      - gin-kit-network
+
+  nsqadmin:
+    image: nsqio/nsq:v1.2.1
+    container_name: gin-kit-nsqadmin
+    command: /nsqadmin --lookupd-http-address=nsqlookupd:4161
+    restart: always
+    ports:
+      - "4171:4171"
+    depends_on:
+      nsqlookupd:
+        condition: service_started
+    networks:
+      - gin-kit-network
+
+networks:
+  gin-kit-network:
+    driver: bridge

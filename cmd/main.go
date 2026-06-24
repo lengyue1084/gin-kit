@@ -55,7 +55,7 @@ func main() {
 	}
 
 	srv := &http.Server{
-		Handler: engine,
+		Handler: engine.Engine.GetEngine(),
 	}
 
 	go func() {

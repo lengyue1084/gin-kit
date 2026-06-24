@@ -15,6 +15,7 @@ type ExampleService struct {
 	log *logger.Logger
 }
 
+// NewExampleService 创建示例服务
 func NewExampleService(uc *biz.ExampleUseCase, log *logger.Logger) *ExampleService {
 	return &ExampleService{uc: uc, log: log}
 }

@@ -32,6 +32,24 @@ data:
     pg_max_open_conn: 100
     pg_conn_max_lifetime: "1h"
     pg_conn_max_idle_time: "30m"
+  # Milvus vector database configuration
+  milvus:
+    addr: "localhost:19530"
+    collection: "knowledge"
+    dimension: 1536
+    metric_type: "IP"  # IP (inner product) or L2
+    index_type: "AUTOINDEX"
+  # MinIO object storage configuration
+  minio:
+    endpoint: "localhost:9000"
+    access_key: ""
+    secret_key: ""
+    bucket: "documents"
+    use_ssl: false
+  # NSQ message queue configuration
+  nsq:
+    nsqd: "localhost:4150"
+    lookupd: "localhost:4161"
   elasticsearch:
     addresses:
       - "http://127.0.0.1:9200"
@@ -56,6 +74,22 @@ data:
     pool_size: 20
     min_idle_conns: 5
     max_retries: 3
+
+# LLM provider configuration
+llm:
+  provider: "openai"  # openai/claude/local/qwen/deepseek
+  api_key: ""
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4o"
+  timeout: "60s"
+  max_tokens: 4096
+
+# Embedding model configuration
+embedding:
+  provider: "openai"  # openai/local
+  model: "text-embedding-3-small"
+  dimensions: 1536
+  batch_size: 100
 
 log:
   path: "./logs/app.log"

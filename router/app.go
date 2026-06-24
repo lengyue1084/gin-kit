@@ -51,3 +51,15 @@ func NewApp(mw *middleware.Middleware, conf *conf.Conf, initializer *startup.Ini
 		timeout: timeoutDuration,
 	}
 }
+
+// GetEngine returns the underlying gin.Engine
+func (a *App) GetEngine() *gin.Engine {
+	return a.app
+}
+
+// RegisterGlobalMiddleware 注册全局中间件
+func (a *App) RegisterGlobalMiddleware(handlers ...gin.HandlerFunc) {
+	for _, h := range handlers {
+		a.app.Use(h)
+	}
+}

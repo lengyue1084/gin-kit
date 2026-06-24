@@ -15,5 +15,17 @@ type BaseModel struct {
 func Models() []interface{} {
 	return []interface{}{
 		&Example{},
+		&Knowledge{},
+		&KnowledgeConfig{},
+		&Document{},
+		&Slice{},
+		&DocumentReview{},
+		&PhotoSlice{},
+		&User{},
+		&Bot{},
+		&Conversation{},
+		&Message{},
+		&Workflow{},
+		&WorkflowLog{},
 	}
 }
